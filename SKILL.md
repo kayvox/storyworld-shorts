@@ -97,7 +97,7 @@ New project = copy the last project folder, e.g. `D:\ProjectZ\<name>-short`. The
 - Open studio.youtube.com and click the upload (arrow-up) icon. The file is ~90 MB, over the 10 MB tool limit, so **the user picks the file** in the dialog.
 - Title and description go in with JS:
   `document.querySelectorAll('ytcp-uploads-dialog #textbox')` → `el.focus(); execCommand('selectAll'); execCommand('insertText', false, text)`.
-  The channel's description starts with "Welcome to DoodleShock! ⚡".
+  Keep the channel's standard first line of the description, if it has one.
 - "Not made for kids": `find` the radio, `scroll_to`, then click it.
 - Click Next (Далее) ×3, then go to Visibility → "Запланировать публикацию" (expand it).
   - **Date:** open the date trigger and *click the day in the calendar*. Typing does not commit, and the first visible "2" may belong to the previous month, so check the value after clicking.

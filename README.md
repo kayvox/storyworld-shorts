@@ -60,7 +60,7 @@ topic + facts → script (lines.py) → ElevenLabs voice → whisper word timing
 
 ## 🚀 Install
 ```bash
-git clone https://github.com/hmahmudjanov8-alt/storyworld-shorts ~/.claude/skills/storyworld-shorts
+git clone https://github.com/kayvox/storyworld-shorts ~/.claude/skills/storyworld-shorts
 ```
 You need:
 - Node 18+ and Remotion 4 with `@remotion/three`

@@ -1,9 +1,9 @@
 ---
-name: cartoon-story-shorts
-description: Main pipeline (v2, 2026-11-28) for our hook-first vertical cartoon story Shorts - flat 2D bean-head cards in a detailed three.js world inside Remotion, ElevenLabs narration with whisper word timings, Freesound CC0 + synthesized SFX, the user's music, 1-3 word burned-in captions plus a big hook text, 1080x1920, -14 LUFS, resumable chunk render, YouTube upload/schedule via Chrome. Proven on Pisa, Alaska, Ford, Exploding Whale and Citicorp ("the tower that almost fell"). Use for any new short "like the last ones", a history/science/engineering story short with cartoon characters in 3D, or when the user names "cartoon-story-shorts" (formerly "claude-animated-shorts"), "скилл с гитхаба" or "скилл из архива". v1 (The Bridge, 2K, no captions) is kept in SKILL_v1_bridge.md. For full-Blender EEVEE shorts or a friend render package use cartoon-3d-short instead.
+name: storyworld-shorts
+description: StoryWorld Shorts v2 - turn one true story into a finished 45-60 s vertical cartoon Short. Flat 2D bean-head characters live inside a complete, detailed 3D world (streets, interiors, weather, practical lights) built in three.js + Remotion, with an action-first hook, ElevenLabs narration timed by whisper, 1-3 word captions plus hook text, Freesound CC0 + synthesized sound design, the user's music at -14 LUFS, a resumable 1080x1920 render, QA and YouTube scheduling. Proven on Citicorp, the Exploding Whale, Ford, Alaska and Pisa. Use for any new history/science/engineering story short "like the last ones", or when the user names "storyworld-shorts", "claude-animated-shorts", "скилл с гитхаба" or "скилл из архива". The old v1 bridge rules live in SKILL_v1_bridge.md; for full-Blender EEVEE shorts or a friend render pack use cartoon-3d-short.
 ---
 
-# Cartoon 3D story short v2 (three.js + Remotion)
+# StoryWorld Shorts v2: flat characters, a full world
 
 v2 is how the last five shorts were made (Pisa → Alaska → Ford → Whale → Citicorp, 2026-11-27/28). Where v2 and v1 disagree, v2 wins.
 - v1 (The Bridge That Fell for a Song) is in `SKILL_v1_bridge.md`. Its look values, look-match loop and readability traps still apply.
@@ -38,6 +38,28 @@ v2 is how the last five shorts were made (Pisa → Alaska → Ford → Whale →
   - Publishing needs an explicit request ("выложи").
   - Never print the ElevenLabs key. Use it only inline from its key file.
   - The user's email is private.
+
+## Build a full world, not a backdrop (the core of the style)
+Simple flat characters inside an almost-real, fully furnished world: that contrast is what makes the style. A thin or empty set is the main giveaway of a cheap short. Hold every location to this bar:
+- **Three depth layers in every frame.**
+  - Near: a prop, kerb, plant or railing close to the lens.
+  - Middle: the characters and the story object.
+  - Far: a skyline, hills or sea fading into light blue haze. Never a black void or a grey fog wall.
+- **No bare surfaces.**
+  - Walls, roads and floors get texture, seams, grime, worn edges and colour variation (canvas textures in `paint.ts`/`atex.ts`).
+  - Copies of the same object get a random tint.
+- **A lived-in place: 20+ kinds of props per location, tied to the story.**
+  - A city street: lamps, hydrants, mailboxes, bins, traffic lights, trees, taxis, a newsstand, a phone booth.
+  - An office: desks, papers, a phone, a lamp, shelves, a TV.
+  - Key story words appear as in-world text: signs, maps, headlines, placards.
+- **The world reacts to every event.** Rain, lightning, sparks, dust, splashes, wind arrows, ringing lines: an effect card or a set change on every beat.
+- **Light with a source.**
+  - Day: one sun with crisp shadows and a blue sky fill.
+  - Night: blue but readable, with unlit glowing windows and up to 12 warm point lamps (street lamps, desk lamps, weld glow).
+  - Lightning flashes lift the whole scene.
+- **One world, many places.** Every set lives in the same scene, far apart (`places.ts`: the city at the origin, the office at x=900, the engineer's office at x=-900). Shots cut between them by toggling groups, so there are no separate scenes to load.
+- **Characters belong to the place.** Cards stand on kerbs and floors, cast a contact shadow, take on the scene light, and wear period outfits (1970s suits, hard hats, uniforms).
+- **Detail where the lens is.** Model what is near each camera. Far blocks are boxes with facade textures, and the horizon is a skyline image ring, so a weak PC still renders ~5 s per frame.
 
 ## Project layout (copy of `templates/v2/`)
 New project = copy the last project folder, e.g. `D:\ProjectZ\<name>-short`. Then:

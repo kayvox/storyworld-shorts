@@ -15,4 +15,5 @@
 | Publish | — | Chrome extension upload + schedule 05:00 GMT+5 | Daily cadence |
 
 - `templates/v2/` = the full Citicorp source (src, tools, audio, scripts, blender). Paths inside scripts point to D:\ProjectZ\citicorp-short: change them per project.
+- Renamed to **StoryWorld Shorts** (storyworld-shorts). New "full world" standard in SKILL.md; showcase in docs/.
 - The v1 skill text is in `SKILL_v1_bridge.md`. `templates/bridge/` and all `references/` images are unchanged.

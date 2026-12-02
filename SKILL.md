@@ -22,6 +22,15 @@ v2 is how the last five shorts were made (Pisa → Alaska → Ford → Whale →
   - A big hook text at the top for 0-2.7 s ("THIS TOWER / ALMOST FELL"), separate from the captions.
   - Line 1 is read calm and matter-of-fact (stability 0.6+, style ≤0.15), and states the stakes in under 2 s.
   - SFX on frame 0 (thunder crack, blast, crash).
+  - **Best performer so far: Pisa** (most views). It opens straight on an epic, beautiful collapse with a big, layered crash sound. Copy that: frame 0 shows something falling, crashing or exploding mid-motion, with a loud crash SFX on that same frame.
+- **Live camera:** the camera moves almost all the time, and it moves like a person holding it, not a rail.
+  - Use a push, orbit or track, plus low-frequency noise (≈0.5-1.5 % position wobble, 0.3-0.8° roll).
+  - Follow the moving subject. Overshoot and settle after fast moves.
+  - Add a short kick or shake on every impact. No static holds.
+- **Characters really act on objects:**
+  - When a character hammers, welds, pushes, knocks or grabs something, the tool or hand meets the object on an explicit contact frame.
+  - On that same frame the object reacts (shake, dent, sparks, dust, a crack) and an SFX plays.
+  - No miming in the air next to a prop. Check contact in the stills, close up.
 - **Length:** 45-60 s, about 3.6 words/s, 12-16 narration lines.
 - **Captions ON:** blocks of 1-3 words, white Arial Black 108, black outline plus shadow, centred at y=1350. Numbers as digits (1978, 200, 16). No box, no pop animation.
 - **Look:**
